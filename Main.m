@@ -41,8 +41,9 @@ simulation_time = 1.5;
 
 % 4. CALCULATE CHARACTERISTICS
 % ------------------------------------------
-% Use stepinfo to get exact metrics
-info = stepinfo(y, t, 6 * max_speed_rad_s); % info relative to final value
+% Use stepinfo to get exact metrics. 
+% We pass y(end) to explicitly tell MATLAB the final value is the last point.
+info = stepinfo(y, t, y(end)); 
 
 fprintf('\nMODEL CHARACTERISTICS (6V Input)\n');
 fprintf('------------------------------------------------\n');
@@ -59,8 +60,10 @@ yline(y(end), '--r', 'Steady State', 'LineWidth', 1.5);
 
 % Mark Rise Time
 idx_rise = find(y >= 0.9 * y(end), 1);
-plot(t(idx_rise), y(idx_rise), 'go', 'MarkerFaceColor', 'g');
-text(t(idx_rise), y(idx_rise)*0.9, sprintf(' Rise: %.2fs', t(idx_rise)));
+if ~isempty(idx_rise)
+    plot(t(idx_rise), y(idx_rise), 'go', 'MarkerFaceColor', 'g');
+    text(t(idx_rise), y(idx_rise)*0.9, sprintf(' Rise: %.2fs', t(idx_rise)));
+end
 
 grid on;
 title(['Open Loop Step Response (Input: ' num2str(RATED_VOLTAGE) 'V)']);

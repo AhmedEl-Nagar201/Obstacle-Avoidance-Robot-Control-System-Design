@@ -1,0 +1,4 @@
+# Requirements for the motor simulation project
+numpy
+matplotlib
+scipy
